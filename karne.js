@@ -239,8 +239,8 @@
   const hazir = new Promise((tamam) => harita.on("load", () => {
     yuklendi = true;
     $("yukleniyor").hidden = true;
-    // dar ekranda kaynak satırı lejantın üstüne binmesin: kapalı başlasın (ⓘ ile açılır)
-    if (!masaustu()) document.querySelector(".maplibregl-ctrl-attrib")?.classList.remove("maplibregl-compact-show");
+    // harita dar olduğunda kaynak satırı lejantın üstüne binmesin: kapalı başlasın (ⓘ ile açılır)
+    if (harita.getContainer().clientWidth < 1000) document.querySelector(".maplibregl-ctrl-attrib")?.classList.remove("maplibregl-compact-show");
     tamam();
   }));
 
