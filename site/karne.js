@@ -112,7 +112,7 @@
   };
   const adIfadesi = ["coalesce", ["get", "name:tr"], ["get", "name:latin"], ["get", "name"]];
   const dolguRengi = ["step", ["get", "d"], RENK[0], ...SINIR.slice(1).flatMap((v, k) => [v, RENK[k + 1]])];
-  const KEMIK = "#ede6d8", ZEMIN = "#0d0e0f", KIZIL = "#f05a32";
+  const KEMIK = "#ebebeb", ZEMIN = "#000000", KIZIL = "#e8003d";
   const STIL = {
     version: 8,
     glyphs: "https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf",
@@ -127,29 +127,29 @@
       depremler: { type: "geojson", data: depremGeo, attribution: '<a href="https://earthquake.usgs.gov/">USGS</a>' },
     },
     layers: [
-      { id: "kara", type: "background", paint: { "background-color": "#1d1e1f" } },
+      { id: "kara", type: "background", paint: { "background-color": "#161616" } },
       { id: "ilce-dolgu", type: "fill", source: "ilceler", paint: { "fill-color": dolguRengi, "fill-opacity": 0.9 } },
       { id: "kabartma", type: "hillshade", source: "dem",
-        paint: { "hillshade-exaggeration": 0.6, "hillshade-shadow-color": "rgba(0,0,0,0.62)", "hillshade-highlight-color": "rgba(255,236,214,0.2)",
+        paint: { "hillshade-exaggeration": 0.6, "hillshade-shadow-color": "rgba(0,0,0,0.62)", "hillshade-highlight-color": "rgba(255,255,255,0.15)",
           "hillshade-accent-color": "rgba(0,0,0,0.35)", "hillshade-illumination-direction": 315 } },
       { id: "su", type: "fill", source: "omt", "source-layer": "water",
-        filter: ["!=", ["get", "brunnel"], "tunnel"], paint: { "fill-color": "#0a0f12" } },
+        filter: ["!=", ["get", "brunnel"], "tunnel"], paint: { "fill-color": "#060606" } },
       { id: "akarsu", type: "line", source: "omt", "source-layer": "waterway", minzoom: 6.5,
         filter: ["==", ["get", "class"], "river"],
-        paint: { "line-color": "#1c2c33", "line-width": ["interpolate", ["linear"], ["zoom"], 6.5, 0.5, 10, 1.6] } },
+        paint: { "line-color": "#1d1d1d", "line-width": ["interpolate", ["linear"], ["zoom"], 6.5, 0.5, 10, 1.6] } },
       { id: "yol", type: "line", source: "omt", "source-layer": "transportation", minzoom: 7,
         filter: ["match", ["get", "class"], ["motorway", "trunk", "primary"], true, false],
-        paint: { "line-color": "rgba(237,230,216,0.13)", "line-width": ["interpolate", ["linear"], ["zoom"], 7, 0.4, 11, 1.6] } },
+        paint: { "line-color": "rgba(235,235,235,0.12)", "line-width": ["interpolate", ["linear"], ["zoom"], 7, 0.4, 11, 1.6] } },
       { id: "ilce-cizgi", type: "line", source: "ilceler",
-        paint: { "line-color": "rgba(13,14,15,0.6)", "line-width": ["interpolate", ["linear"], ["zoom"], 5, 0.25, 8, 0.8, 11, 1.4] } },
+        paint: { "line-color": "rgba(0,0,0,0.55)", "line-width": ["interpolate", ["linear"], ["zoom"], 5, 0.25, 8, 0.8, 11, 1.4] } },
       { id: "il-cizgi", type: "line", source: "iller",
-        paint: { "line-color": "rgba(237,230,216,0.22)", "line-width": ["interpolate", ["linear"], ["zoom"], 5, 0.5, 9, 1.2] } },
+        paint: { "line-color": "rgba(235,235,235,0.2)", "line-width": ["interpolate", ["linear"], ["zoom"], 5, 0.5, 9, 1.2] } },
       { id: "ulke", type: "line", source: "omt", "source-layer": "boundary",
         filter: ["all", ["==", ["get", "admin_level"], 2], ["!=", ["get", "maritime"], 1]],
-        paint: { "line-color": "#6c665c", "line-width": ["interpolate", ["linear"], ["zoom"], 5, 0.7, 9, 1.3], "line-dasharray": [4, 2] } },
+        paint: { "line-color": "#5a5a5a", "line-width": ["interpolate", ["linear"], ["zoom"], 5, 0.7, 9, 1.3], "line-dasharray": [4, 2] } },
       { id: "fay-c", type: "line", source: "faylar", filter: ["==", ["get", "g"], "C"],
         layout: { "line-cap": "round" },
-        paint: { "line-color": "#c4bcad", "line-opacity": 0.55, "line-width": ["interpolate", ["linear"], ["zoom"], 5, 0.5, 9, 1.2, 12, 1.8],
+        paint: { "line-color": "#9a9a9a", "line-opacity": 0.6, "line-width": ["interpolate", ["linear"], ["zoom"], 5, 0.5, 9, 1.2, 12, 1.8],
           "line-dasharray": [2.5, 1.8] } },
       { id: "fay-ab", type: "line", source: "faylar", filter: ["!=", ["get", "g"], "C"],
         layout: { "line-cap": "round", "line-join": "round" },
@@ -168,16 +168,16 @@
       { id: "kasaba", type: "symbol", source: "omt", "source-layer": "place", minzoom: 8,
         filter: ["==", ["get", "class"], "town"],
         layout: { "text-field": adIfadesi, "text-font": ["Noto Sans Regular"], "text-size": 11 },
-        paint: { "text-color": "#bdb5a6", "text-halo-color": "rgba(13,14,15,0.85)", "text-halo-width": 1.3 } },
+        paint: { "text-color": "#a8a8a8", "text-halo-color": "rgba(0,0,0,0.85)", "text-halo-width": 1.3 } },
       { id: "sehir", type: "symbol", source: "omt", "source-layer": "place", minzoom: 5.2,
         filter: ["==", ["get", "class"], "city"],
         layout: { "text-field": adIfadesi, "text-font": ["Noto Sans Bold"], "text-size": ["interpolate", ["linear"], ["zoom"], 5, 10.5, 9, 13.5],
           "text-letter-spacing": 0.03 },
-        paint: { "text-color": "#e4ddcf", "text-halo-color": "rgba(13,14,15,0.88)", "text-halo-width": 1.5 } },
+        paint: { "text-color": "#ebebeb", "text-halo-color": "rgba(0,0,0,0.88)", "text-halo-width": 1.5 } },
       { id: "ulke-ad", type: "symbol", source: "omt", "source-layer": "place",
         filter: ["all", ["==", ["get", "class"], "country"], ["!=", ["get", "iso_a2"], "TR"]],
         layout: { "text-field": adIfadesi, "text-font": ["Noto Sans Regular"], "text-size": 11, "text-transform": "uppercase", "text-letter-spacing": 0.2 },
-        paint: { "text-color": "#77715f", "text-halo-color": "rgba(13,14,15,0.8)", "text-halo-width": 1 } },
+        paint: { "text-color": "#666666", "text-halo-color": "rgba(0,0,0,0.8)", "text-halo-width": 1 } },
     ],
   };
 
@@ -198,7 +198,7 @@
     secim: {
       "ilce-dolgu": { "fill-opacity": ["case", ["boolean", ["feature-state", "soluk"], false], 0.1, 0.5] },
       deprem: {
-        "circle-color": ["case", vurguMu, KEMIK, [">=", ["get", "m"], 6], "#ff8a5c", KIZIL],
+        "circle-color": ["case", vurguMu, KEMIK, [">=", ["get", "m"], 6], "#ff5577", KIZIL],
         "circle-opacity": ["case", vurguMu, 1, disaridaMi, 0.14, 0.82],
         "circle-stroke-color": ["case", vurguMu, KIZIL, ZEMIN],
         "circle-stroke-width": ["case", vurguMu, 3, 0.9],
@@ -216,8 +216,8 @@
   }
   Object.assign(STIL.layers.find((l) => l.id === "deprem").paint, KIP.genel.deprem);
 
-  // künye haritanın sol üstünü kaplar: kadraj ona göre boşluk bırakır
-  const bosluk = (genel) => (masaustu() ? { top: 200, left: genel ? 70 : 40, right: 70, bottom: genel ? 120 : 40 } : 16);
+  // lejant ve geri düğmesi haritanın köşelerinde: kadraj onlara yer bırakır
+  const bosluk = (genel) => (masaustu() ? { top: genel ? 40 : 64, left: 40, right: 64, bottom: genel ? 110 : 40 } : 16);
   const harita = new maplibregl.Map({
     container: "harita", style: STIL, bounds: TURKIYE, fitBoundsOptions: { padding: bosluk(true) },
     minZoom: 3.5, maxZoom: 12, dragRotate: false, pitchWithRotate: false, touchPitch: false,
@@ -518,7 +518,6 @@
     karne.classList.remove("gelis"); void karne.offsetWidth; karne.classList.add("gelis");
 
     $("k-ad").textContent = tamAd(i);
-    $("k-no").textContent = `Sıra ${sayi(i.sira)} / ${sayi(meta.ilce_sayisi)}`;
     $("k-il").textContent = i.ad === "Merkez" ? `${i.il} ili, merkez ilçe` : `${i.il} ili`;
     $("k-koord").textContent = `${ondalik(i.lat, 2)}° K  ${ondalik(i.lon, 2)}° D`;
 
@@ -526,8 +525,9 @@
 
     $("k-n4").textContent = sayi(i.n4_50);
     const fark = i.n4_50 / Math.max(1, meta.n4_ortanca);
-    $("k-n4-not").textContent = `Türkiye'deki ilçelerin ortancası ${meta.n4_ortanca}` +
-      (i.n4_50 === 0 ? "." : fark >= 1.5 ? `; bu ilçe onun ${ondalik(fark)} katı.` : fark <= 0.67 ? "; bu ilçe ortancanın altında." : "; bu ilçe ortancaya yakın.");
+    $("k-n4-not").textContent = `${sayi(meta.ilce_sayisi)} ilçe içinde ${sayi(i.sira)}. sırada.`;
+    $("k-n4-sira").textContent = `Her çizgi bir ilçe (logaritmik ölçek). Türkiye'deki ilçelerin ortancası ${meta.n4_ortanca}` +
+      (i.n4_50 === 0 ? "." : fark >= 1.5 ? `; ${tamAd(i)} onun ${ondalik(fark)} katı.` : fark <= 0.67 ? `; ${tamAd(i)} ortancanın altında.` : `; ${tamAd(i)} ortancaya yakın.`);
     seritCiz(n);
     $("k-n5").textContent = sayi(i.n5_100);
     const m6 = bolge.filter(([d]) => d[3] >= 6 && d[0] >= "1990").length;
@@ -536,7 +536,7 @@
     const enb = bolge.slice().sort((a, b) => b[0][3] - a[0][3] || a[1] - b[1]);
     if (enb.length) {
       const [d, u] = enb[0];
-      $("k-enb").innerHTML = `<span class="on-ek">M</span>${ondalik(d[3])}`;
+      $("k-enb").textContent = "M" + ondalik(d[3]);
       $("k-enb-not").textContent = `${tarih(d[0])}, ${u === 0 ? "ilçe sınırları içinde" : `ilçe sınırına ${km(u)}`}` +
         (u === 0 ? "" : ` (${yerAdi(d).replace(/ sınırına .*$/, "")} yakını)`);
     } else {
@@ -550,6 +550,7 @@
       $("k-fay-ad").textContent = f.z || "Adı verilmemiş fay";
       $("k-fay-tur").textContent = f.y || "hareket türü bilinmiyor";
       $("k-fay").textContent = km(i.fay_ab.km);
+      $("k-fay-kisa").textContent = f.z || "Adı verilmemiş fay";
       $("k-fay-not").textContent = (i.fay_ab.km === 0 ? "İlçe sınırları içinden geçiyor. " : "") + `Güvenilirlik ${GUVEN[f.g]}.` +
         (f.k ? ` Kaynak: ${f.k}.` : "");
     } else {
@@ -557,6 +558,7 @@
       $("k-fay-ad").textContent = "Yakında kanıtlı fay yok";
       $("k-fay-tur").textContent = "";
       $("k-fay").textContent = "—";
+      $("k-fay-kisa").textContent = "300 km içinde yok";
       $("k-fay-not").textContent = "300 km içinde A ya da B sınıfı fay yok.";
     }
     const digerleri = i.zonlar.filter(([k]) => !f || faylar[k].z !== f.z);
@@ -691,7 +693,7 @@
   const kanitli = faylar.filter((f) => f.g !== "C").length;
   $("ulusal").innerHTML =
     `<div><dt>1990'dan beri ilçe sınırları içinde M4+ deprem</dt><dd>${sayi(icerde90.length)}</dd></div>` +
-    `<div><dt>1900'den beri en büyüğü: ${tarih(icerdeEnb[0])}, ${kacis(tamAd(ilceler[icerdeEnb[6]]))}</dt><dd><span class="on-ek">M</span>${ondalik(icerdeEnb[3])}</dd></div>` +
+    `<div><dt>1900'den beri en büyüğü: ${tarih(icerdeEnb[0])}, ${kacis(tamAd(ilceler[icerdeEnb[6]]))}</dt><dd>M${ondalik(icerdeEnb[3])}</dd></div>` +
     `<div><dt>haritadaki kanıtlı (A, B) aktif fay parçası</dt><dd>${sayi(kanitli)}</dd></div>`;
 
   // ---------- sıralama: her ilçe için 1990'dan bugüne mini sismogram ----------
@@ -700,14 +702,14 @@
     const i = ilceler[n];
     const li = document.createElement("li");
     li.innerHTML = `<button type="button"><span class="no">${i.sira}</span><span class="ad"><b>${kacis(tamAd(i))}</b><small>${kacis(i.il)}</small></span>` +
-      `<svg viewBox="0 0 128 26" aria-hidden="true"></svg><span class="n">${sayi(i.n4_50)}</span></button>`;
+      `<svg viewBox="0 0 120 26" aria-hidden="true"></svg><span class="n">${sayi(i.n4_50)}</span></button>`;
     li.firstChild.addEventListener("click", () => sec(n, { uc: true }));
     $("siralama").appendChild(li);
     return [n, li.querySelector("svg")];
   });
   // mini izler ilk boyamayı geciktirmesin
   (window.requestIdleCallback || ((f) => setTimeout(f, 60)))(() => {
-    const W = 128, bas = 1990, son = yilKesri(meta.katalog_son);
+    const W = 120, bas = 1990, son = yilKesri(meta.katalog_son);
     siraOgeleri.forEach(([n, svg]) => {
       const uz = uzaklikHesapla(n);
       const olay = [];
