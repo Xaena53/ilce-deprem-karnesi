@@ -18,7 +18,7 @@ python araclar/hazirla.py      # site/veri/ altındaki dosyaları üretir (~5 dk
 cd site && python -m http.server 8000
 ```
 
-Site durağan dosyalardan oluşur; GitHub Pages gibi herhangi bir durağan barındırmada çalışır. Harita için [MapLibre GL JS](https://maplibre.org/) (BSD-3) `site/lib/` altında, yazı tipleri (Source Serif 4, IBM Plex Sans; SIL OFL) `site/yazi/` altında siteyle birlikte gelir.
+Site durağan dosyalardan oluşur; GitHub Pages gibi herhangi bir durağan barındırmada çalışır. Harita için [MapLibre GL JS](https://maplibre.org/) (BSD-3) `site/lib/` altında, yazı tipleri (Outfit, JetBrains Mono; SIL OFL) `site/yazi/` altında siteyle birlikte gelir.
 
 ## Veri
 
