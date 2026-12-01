@@ -8,37 +8,37 @@
 <meta property="og:title" content="İlçe Deprem Karnesi">
 <meta property="og:description" content="Türkiye'deki 973 ilçenin 1900'den bugüne deprem geçmişi: yakındaki depremler, en büyük sarsıntı, en yakın aktif fay.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#f6f2ea">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231c1a17'/%3E%3Cpath d='M4 18h6l3-9 4 15 3-10 2 4h6' fill='none' stroke='%23e5a079' stroke-width='2.4' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
-<link rel="preload" href="yazi/source-serif-4-latin-600.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="yazi/ibm-plex-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#0e0f10">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230e0f10'/%3E%3Cpath d='M3 17h7l2.5-8 4 15 3-11 2 4h7.5' fill='none' stroke='%23f05a32' stroke-width='2.2' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preload" href="yazi/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="yazi/instrument-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="lib/maplibre-gl.css">
 <link rel="stylesheet" href="karne.css">
 </head>
 <body>
-<header class="bas">
-  <div class="bas-sol">
-    <p class="ust-yazi">Türkiye · 973 ilçe · 1900'den bugüne</p>
-    <h1><a href="./" id="ana-sayfa">İlçe Deprem Karnesi</a></h1>
-  </div>
-  <div class="ara">
-    <label for="ara-kutu">İlçe ara</label>
-    <input id="ara-kutu" type="text" role="combobox" autocomplete="off" spellcheck="false"
-      placeholder="örn. Gediz ya da Kütahya" aria-autocomplete="list" aria-expanded="false" aria-controls="ara-liste">
-    <ul id="ara-liste" role="listbox" aria-label="Eşleşen ilçeler" hidden></ul>
-  </div>
-</header>
-
-<main class="duzen">
+<main class="sahne">
   <section class="harita-alan" aria-label="Türkiye haritası">
-    <div id="harita" role="region" aria-label="İlçeler, depremler ve aktif faylar haritası. Bir ilçeyi seçmek için tıklayın ya da yukarıdan arayın."></div>
-    <button type="button" class="geri" id="geri" hidden>← Türkiye</button>
+    <div id="harita" role="region" aria-label="İlçeler, depremler ve aktif faylar haritası. Bir ilçeyi seçmek için tıklayın ya da adını arayın."></div>
+
+    <header class="kunye">
+      <p class="kunye-ust"><span class="nabiz" aria-hidden="true"></span>Türkiye · 973 ilçe · 1900–2026</p>
+      <h1><a href="./" id="ana-sayfa">İlçe <em>Deprem</em> Karnesi</a></h1>
+      <div class="ara">
+        <label for="ara-kutu" class="gizli">İlçe ara</label>
+        <input id="ara-kutu" type="text" role="combobox" autocomplete="off" spellcheck="false"
+          placeholder="İlçe ya da il adı yazın" aria-autocomplete="list" aria-expanded="false" aria-controls="ara-liste">
+        <kbd aria-hidden="true">/</kbd>
+        <ul id="ara-liste" role="listbox" aria-label="Eşleşen ilçeler" hidden></ul>
+      </div>
+      <button type="button" class="geri" id="geri" hidden><span aria-hidden="true">←</span> Türkiye görünümü</button>
+    </header>
+
     <div class="lejant" id="lejant">
-      <p class="lejant-baslik">50 km içinde M4+ deprem, 1990'dan beri</p>
+      <p class="lejant-baslik" id="lejant-baslik">1990'dan beri 50 km içinde M4+ deprem</p>
       <ol class="olcek" id="olcek"></ol>
       <div class="lejant-alt">
-        <span class="l-fay"></span>aktif fay
-        <span class="l-fay c"></span>az kanıtlı
+        <span class="l-fay"></span><span>aktif fay</span>
+        <span class="l-fay c"></span><span>az kanıtlı</span>
         <span class="l-daire"></span><span class="l-yazi">M6+ deprem</span>
       </div>
     </div>
@@ -47,45 +47,76 @@
 
   <aside class="panel" id="panel">
     <section class="giris" id="giris">
-      <p class="etiket">Nasıl okunur</p>
-      <p class="giris-metin">Haritadan bir ilçeye tıklayın ya da adını arayın. Karne, o ilçenin çevresinde 1900'den bu yana kayda geçmiş depremleri ve en yakın aktif fayları özetler.</p>
-      <p class="ornekler">Örnek: <button type="button" data-ilce="Kütahya/Gediz">Gediz</button>, <button type="button" data-ilce="Kahramanmaraş/Pazarcık">Pazarcık</button>, <button type="button" data-ilce="Düzce/Merkez">Düzce</button>, <button type="button" data-ilce="Eskişehir/Odunpazarı">Odunpazarı</button></p>
+      <p class="etiket">Kayıt defteri</p>
+      <h2 class="giris-baslik">973 ilçe, <em>bir asrı aşan</em> deprem kaydı.</h2>
+      <p class="giris-metin">Bir ilçe seçin: çevresinde 1900'den bu yana kayda geçmiş depremleri, en büyük sarsıntıyı ve en yakın aktif fayı tek sayfada görün.</p>
+      <dl class="ulusal" id="ulusal"></dl>
+      <p class="ornekler">Başlamak için:
+        <button type="button" data-ilce="Kahramanmaraş/Pazarcık">Pazarcık</button>
+        <button type="button" data-ilce="Kütahya/Gediz">Gediz</button>
+        <button type="button" data-ilce="Düzce/Merkez">Düzce</button>
+        <button type="button" data-ilce="İstanbul/Avcılar">Avcılar</button>
+        <button type="button" data-ilce="Eskişehir/Odunpazarı">Odunpazarı</button>
+      </p>
     </section>
 
     <article class="karne" id="karne" aria-labelledby="k-ad" hidden>
       <header class="karne-ust">
-        <p class="etiket">İlçe karnesi</p>
+        <p class="etiket"><span>İlçe karnesi</span><span id="k-no"></span></p>
         <h2 id="k-ad" tabindex="-1"></h2>
-        <p class="il" id="k-il"></p>
+        <p class="il"><span id="k-il"></span><span class="koord" id="k-koord"></span></p>
       </header>
 
-      <dl class="defter">
-        <div class="satir">
-          <dt>50 km içinde M4 ve üstü deprem <span>1990'dan beri</span></dt>
-          <dd><span class="sayi" id="k-n4"></span><span class="not" id="k-n4-not"></span></dd>
+      <section class="sismo" aria-labelledby="sismo-baslik">
+        <div class="bolum-bas">
+          <h3 id="sismo-baslik">Sismogram</h3>
+          <p>100 km içindeki depremler, 1900–2026</p>
         </div>
-        <div class="satir">
-          <dt>100 km içinde M5 ve üstü deprem <span>1990'dan beri</span></dt>
-          <dd><span class="sayi" id="k-n5"></span><span class="not" id="k-n5-not"></span></dd>
-        </div>
-        <div class="satir">
-          <dt>100 km içindeki en büyük deprem <span>1900'den beri</span></dt>
-          <dd><span class="sayi" id="k-enb"></span><span class="not" id="k-enb-not"></span></dd>
-        </div>
-        <div class="satir">
-          <dt>En yakın aktif fay <span>A ya da B güvenilirlik</span></dt>
-          <dd><span class="sayi" id="k-fay"></span><span class="not" id="k-fay-not"></span></dd>
-        </div>
-      </dl>
-      <p class="zonlar" id="k-zonlar"></p>
-
-      <section class="bolum">
-        <h3>Büyüklük ve zaman <span>100 km içindeki depremler; dikey eksen büyüklük (M)</span></h3>
-        <div class="mt" id="mt"></div>
+        <div class="heli" id="heli"></div>
+        <p class="heli-not">Her satır on yıl. Kalemin sapması depremin büyüklüğüyle artar; M7 üstü depremler komşu satırlara taşar. 1990 öncesi satırlarda katalog yalnız M5,5 ve üstünü içerir.</p>
       </section>
 
-      <section class="bolum">
-        <h3>En büyük beş deprem <span>100 km içinde</span></h3>
+      <dl class="defter">
+        <div class="satir genis">
+          <dt>50 km içinde M4 ve üstü deprem<span>1990'dan beri</span></dt>
+          <dd class="sayi" id="k-n4"></dd>
+          <dd class="not" id="k-n4-not"></dd>
+          <dd class="serit" id="serit"></dd>
+        </div>
+        <div class="satir">
+          <dt>100 km içinde M5 ve üstü<span>1990'dan beri</span></dt>
+          <dd class="sayi" id="k-n5"></dd>
+          <dd class="not" id="k-n5-not"></dd>
+        </div>
+        <div class="satir">
+          <dt>100 km içindeki en büyük deprem<span>1900'den beri</span></dt>
+          <dd class="sayi" id="k-enb"></dd>
+          <dd class="not" id="k-enb-not"></dd>
+        </div>
+      </dl>
+
+      <section class="fay" aria-labelledby="fay-baslik">
+        <div class="bolum-bas">
+          <h3 id="fay-baslik">En yakın aktif fay</h3>
+          <p>A ya da B güvenilirlik sınıfı</p>
+        </div>
+        <div class="fay-govde">
+          <svg class="fay-simge" id="fay-simge" viewBox="0 0 64 40" aria-hidden="true"></svg>
+          <div>
+            <p class="fay-ad" id="k-fay-ad"></p>
+            <p class="fay-tur" id="k-fay-tur"></p>
+          </div>
+          <p class="fay-km" id="k-fay"></p>
+        </div>
+        <p class="fay-not" id="k-fay-not"></p>
+        <p class="zonlar" id="k-zonlar"></p>
+      </section>
+
+      <section class="bolum" aria-labelledby="enb-baslik">
+        <div class="bolum-bas">
+          <h3 id="enb-baslik">En büyük beş deprem</h3>
+          <p>100 km içinde; haritada göstermek için seçin</p>
+        </div>
         <ol class="liste" id="enbuyuk"></ol>
       </section>
 
@@ -96,7 +127,10 @@
     </article>
 
     <section class="sira-alan" aria-labelledby="sira-baslik">
-      <h2 id="sira-baslik">En çok sarsılan 15 ilçe <span>1990'dan beri 50 km içinde M4+ deprem</span></h2>
+      <div class="bolum-bas">
+        <h2 id="sira-baslik">En çok sarsılan 15 ilçe</h2>
+        <p>1990'dan beri 50 km içinde M4+ deprem; çizgi, aynı dönemin sismogramı</p>
+      </div>
       <ol class="siralama" id="siralama"></ol>
     </section>
 
